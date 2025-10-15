@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gmail-Style Email Thread - Package Mixup (Full)</title>
+  <style>
+    body { margin:0; padding:0; background:#f6f8fc; font-family: Arial, Helvetica, sans-serif; color:#202124; }
+    .container { max-width: 760px; margin: 24px auto; padding: 0 12px; }
+    .topbar { background:#ffffff; border:1px solid #e0e0e0; border-radius:8px; padding: 12px 16px; display:flex; align-items:center; gap:12px; }
+    .gmail-dot { width:12px; height:12px; border-radius:50%; background:#34a853; display:inline-block; }
+    .gmail-dot:nth-child(2){ background:#fbbc04; }
+    .gmail-dot:nth-child(3){ background:#ea4335; }
+    .subject-line { font-size:20px; font-weight:700; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .meta { font-size:12px; color:#5f6368; }
+    .card { background:#ffffff; border:1px solid #e0e0e0; border-radius:8px; margin-top:12px; }
+    .msg-header { display:flex; align-items:center; gap:12px; padding:16px; border-bottom:1px solid #f1f3f4; }
+    .avatar { width:40px; height:40px; border-radius:50%; background:#d2e3fc; display:flex; align-items:center; justify-content:center; font-weight:700; color:#1967d2; }
+    .names { flex:1; }
+    .fromto { font-size:14px; }
+    .fromto .name { font-weight:700; }
+    .fromto .email { color:#5f6368; margin-left:6px; }
+    .timestamp { font-size:12px; color:#5f6368; white-space:nowrap; }
+    .msg-body { padding:16px; line-height:1.6; font-size:14px; color:#202124; }
+    .signature { margin-top:12px; color:#5f6368; }
+    .actions { padding: 8px 16px 16px; display:flex; gap:16px; color:#1967d2; font-size:12px; }
+    .label { display:inline-block; font-size:11px; background:#e8f0fe; color:#1967d2; padding:2px 6px; border-radius:999px; margin-left:6px; }
+    .msg-body img { max-width: 100%; margin:12px 0; border:1px solid #e0e0e0; border-radius:4px; display:block; }
+    .quote { margin:12px 0 0 12px; padding-left:12px; border-left:3px solid #e0e0e0; color:#5f6368; }
+    @media (max-width: 520px){
+      .subject-line { font-size:18px; white-space:normal; }
+      .msg-header { align-items:flex-start; }
+      .timestamp { margin-top:6px; }
+    }
+    .small-img {
+  max-width: 20%;
+  height: auto;
+  /* keep your existing rule */
+.msg-body img { 
+  max-width: 100%;
+  margin: 12px 0;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  display: block;
+}
+
+/* add this BELOW it */
+.msg-body img.small-img {
+  width: 20%;          /* use width so it definitely shrinks */
+  height: auto;
+  margin: 12px auto;
+}
+
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Top bar -->
+    <div class="topbar">
+      <span class="gmail-dot"></span><span class="gmail-dot"></span><span class="gmail-dot"></span>
+      <div class="subject-line">Package delivery issue</div>
+      <div class="meta">Inbox <span class="label">Sample</span></div>
+    </div>
+
+    <!-- 1 -->
+    <div class="card">
+      <div class="msg-header">
+        <div class="avatar">N</div>
+        <div class="names">
+          <div class="fromto"><span class="name">Nico</span><span class="email">&lt;nico@tru.ca&gt;</span> to <span class="name">Haily</span><span class="email">&lt;haily@gmail.com&gt;</span></div>
+        </div>
+        <div class="timestamp">Oct 1, 2025 — 9:14 AM</div>
+      </div>
+      <div class="msg-body">
+        <p>Hey Haily,</p>
+        <p>Sooo, I got a package that belongs to you, a hella long, narrow box with a “Fragile” sticker on it. Definitely not mine, and it has your email address and name on it. Haven’t opened it yet, but if it’s yours, lmk what you want me to do with it. I can send it back or whatever works.</p>
+        <img class="small-img" src="box.png" alt="Photo of the long narrow box with fragile sticker (replace with your file)">
+        <p class="signature">Cheers,<br>Nico<br>Civil Engineering, 2nd Year<br>Thompson Rivers University</p>
+      </div>
+      <div class="actions"><div>Reply</div><div>Reply all</div><div>Forward</div></div>
+    </div>
+
+    <!-- 2 -->
+    <div class="card">
+      <div class="msg-header">
+        <div class="avatar">H</div>
+        <div class="names">
+          <div class="fromto"><span class="name">Haily</span><span class="email">&lt;haily@gmail.com&gt;</span> to <span class="name">Nico</span><span class="email">&lt;nico@tru.ca&gt;</span></div>
+        </div>
+        <div class="timestamp">Oct 1, 2025 — 10:02 AM</div>
+      </div>
+      <div class="msg-body">
+        <p>Hi Nico,</p>
+        <p>Thank you for getting in touch. I was waiting for an expensive package today. I just wanted to make sure. Could you tell me the name on the shipping label and where it was delivered? If it all matches, I can get it picked up or shipped back to me.</p>
+        <p>Thanks for letting me know instead of ignoring it.</p>
+        <p class="signature">Haily<br>Illustrator / Bookstore Clerk<br>Prince George</p>
+      </div>
+      <div class="actions"><div>Reply</div><div>Reply all</div><div>Forward</div></div>
+    </div>
+
+    <!-- 3 -->
+    <div class="card">
+      <div class="msg-header">
+        <div class="avatar">N</div>
+        <div class="names">
+          <div class="fromto"><span class="name">Nico</span><span class="email">&lt;nico@tru.ca&gt;</span> to <span class="name">Haily</span><span class="email">&lt;haily@gmail.com&gt;</span></div>
+        </div>
+        <div class="timestamp">Oct 1, 2025 — 2:17 PM</div>
+      </div>
+      <div class="msg-body">
+        <p>Hey Haily,</p>
+        <p>Yeah, no worries. The label actually has a different address on it, so the courier definitely sold the bread. Probably didn’t double-check before dropping it here. Still haven’t opened it yet. It prolly got delivered here by mistake because the sender used some cheap courier called Budget Delivery LTD. They messed up the address somehow. I’m hella busy rn because of midterms, so I can’t drop it off, but I could possibly ship it to you.</p>
+        <img class= "small-img" src="image.png" alt="Photo of shipping label (replace with your file)">
+        <p class="signature">Cheers,<br>Nico<br>Civil Engineering, 2nd Year<br>Thompson Rivers University</p>
+      </div>
+      <div class="actions"><div>Reply</div><div>Reply all</div><div>Forward</div></div>
+    </div>
+
+    <!-- 4 -->
+    <div class="card">
+      <div class="msg-header">
+        <div class="avatar">H</div>
+        <div class="names">
+          <div class="fromto"><span class="name">Haily</span><span class="email">&lt;haily@gmail.com&gt;</span> to <span class="name">Nico</span><span class="email">&lt;nico@tru.ca&gt;</span></div>
+        </div>
+        <div class="timestamp">Oct 1, 2025 — 3:03 PM</div>
+      </div>
+      <div class="msg-body">
+        <p>Hi Nico,</p>
+        <p>Thanks for confirming. That definitely explains why the tracking said it was delivered. If shipping is the easiest option for you, that works for me. I can cover the cost if needed. I’d just appreciate it if you could send it out as soon as possible. I’ve been waiting for it for a while. When you get the chance, could you ship it to me and maybe send me the tracking number once it’s shipped?</p>
+        <p class="signature">Thanks,<br>Haily<br>Illustrator / Bookstore Clerk<br>Prince George</p>
+      </div>
+      <div class="actions"><div>Reply</div><div>Reply all</div><div>Forward</div></div>
+    </div>
+
+    <!-- 5 -->
+    <div class="card">
+      <div class="msg-header">
+        <div class="avatar">N</div>
+        <div class="names">
+          <div class="fromto"><span class="name">Nico</span><span class="email">&lt;nico@tru.ca&gt;</span> to <span class="name">Haily</span><span class="email">&lt;haily@gmail.com&gt;</span></div>
+        </div>
+        <div class="timestamp">Oct 2, 2025 — 8:55 AM</div>
+      </div>
+      <div class="msg-body">
+        <p>Hey Haily,</p>
+        <p>Yup, np. I can ship it, just can’t ship to anywhere without an address or the package would be lost again lol. I’ll try to get it done. Midterms got me cooked, but I’ll figure it out.</p>
+        <p class="signature">Cheers,<br>Nico<br>Civil Engineering, 2nd Year<br>Thompson Rivers University</p>
+      </div>
+      <div class="actions"><div>Reply</div><div>Reply all</div><div>Forward</div></div>
+    </div>
+
+    <!-- 6 -->
+    <div class="card">
+      <div class="msg-header">
+        <div class="avatar">H</div>
+        <div class="names">
+          <div class="fromto"><span class="name">Haily</span><span class="email">&lt;haily@gmail.com&gt;</span> to <span class="name">Nico</span><span class="email">&lt;nico@tru.ca&gt;</span></div>
+        </div>
+        <div class="timestamp">Oct 2, 2025 — 9:26 AM</div>
+      </div>
+      <div class="msg-body">
+        <p>Hi Nico,</p>
+        <p>Before I give you the address, I just want to make sure everything’s clear. Since it’s a pretty expensive and fragile item, I’d really appreciate it if you could let me know which courier you’ll be using and send the tracking number once it’s shipped.</p>
+        <p>Thank you very much. Here’s my address: 125 McKenzie Avenue</p>
+        <p class="signature">Thanks,<br>Haily<br>Illustrator / Bookstore Clerk<br>Prince George</p>
+      </div>
+      <div class="actions"><div>Reply</div><div>Reply all</div><div>Forward</div></div>
+    </div>
+
+    <!-- 7 -->
+    <div class="card">
+      <div class="msg-header">
+        <div class="avatar">N</div>
+        <div class="names">
+          <div class="fromto"><span class="name">Nico</span><span class="email">&lt;nico@tru.ca&gt;</span> to <span class="name">Haily</span><span class="email">&lt;haily@gmail.com&gt;</span></div>
+        </div>
+        <div class="timestamp">Oct 2, 2025 — 10:03 AM</div>
+      </div>
+      <div class="msg-body">
+        <p>Hey Haily,</p>
+        <p>Yeah, yeah, all good. I’ll send the tracking once it’s on the way. Canada Post’s probably the move. No more Budget Delivery drama. Hopefully, you get the package undamaged!</p>
+        <p class="signature">Cheers,<br>Nico</p>
+      </div>
+      <div class="actions"><div>Reply</div><div>Reply all</div><div>Forward</div></div>
+    </div>
+
+    <!-- 8 -->
+    <div class="card">
+      <div class="msg-header">
+        <div class="avatar">H</div>
+        <div class="names">
+          <div class="fromto"><span class="name">Haily</span><span class="email">&lt;haily@gmail.com&gt;</span> to <span class="name">Nico</span><span class="email">&lt;nico@tru.ca&gt;</span></div>
+        </div>
+        <div class="timestamp">Oct 2, 2025 — 10:15 AM</div>
+      </div>
+      <div class="msg-body">
+        <p>Hey Nico,</p>
+        <p>Thank you for the update. I’ll keep an eye on the tracking information and follow along as it moves. I really appreciate you taking the time to handle this, especially with everything else going on.</p>
+        <p class="signature">Best,<br>Haily</p>
+      </div>
+      <div class="actions"><div>Reply</div><div>Reply all</div><div>Forward</div></div>
+    </div>
+
+    <!-- 9 -->
+    <div class="card">
+      <div class="msg-header">
+        <div class="avatar">N</div>
+        <div class="names">
+          <div class="fromto"><span class="name">Nico</span><span class="email">&lt;nico@tru.ca&gt;</span> to <span class="name">Haily</span><span class="email">&lt;haily@gmail.com&gt;</span></div>
+        </div>
+        <div class="timestamp">Oct 4, 2025 — 3:48 PM</div>
+      </div>
+      <div class="msg-body">
+        <p>Hey Haily,</p>
+        <p>Just shipped it out using Canada Post. Here’s the tracking: <strong>GT-305918440</strong>.</p>
+        <p>It should be on its way now. Hopefully it doesn’t take forever lol. It said around 9 days. It cost 30 dollars to ship it out, but it shouldn’t really matter.</p>
+        <p class="signature">Cheers,<br>Nico</p>
+      </div>
+      <div class="actions"><div>Reply</div><div>Reply all</div><div>Forward</div></div>
+    </div>
+
+    <!-- 10 -->
+    <div class="card">
+      <div class="msg-header">
+        <div class="avatar">H</div>
+        <div class="names">
+          <div class="fromto"><span class="name">Haily</span><span class="email">&lt;haily@gmail.com&gt;</span> to <span class="name">Nico</span><span class="email">&lt;nico@tru.ca&gt;</span></div>
+        </div>
+        <div class="timestamp">Oct 4, 2025 — 4:09 PM</div>
+      </div>
+      <div class="msg-body">
+        <p>Hey Nico,</p>
+        <p>Thanks for getting it shipped and sending the tracking. I really do appreciate it. Hopefully, Canada Post behaves better than the last courier. I’ll keep an eye out and let you know when it shows up.</p>
+        <p class="signature">Thanks,<br>Haily</p>
+      </div>
+      <div class="actions"><div>Reply</div><div>Reply all</div><div>Forward</div></div>
+    </div>
+
+    <!-- 11 -->
+    <div class="card">
+      <div class="msg-header">
+        <div class="avatar">H</div>
+        <div class="names">
+          <div class="fromto"><span class="name">Haily</span><span class="email">&lt;haily@gmail.com&gt;</span> to <span class="name">Nico</span><span class="email">&lt;nico@tru.ca&gt;</span></div>
+        </div>
+        <div class="timestamp">Oct 11, 2025 — 8:41 AM</div>
+      </div>
+      <div class="msg-body">
+        <p>Hey Nico,</p>
+        <p>It’s been a few days since the delivery date, and the package still hasn’t arrived. I checked the tracking again, and it says it was delivered, but nothing has shown up on my porch.</p>
+        <p>Could you please contact Canada Post and see what’s going on? I’d really appreciate it if this could be sorted out soon. I’m really getting pretty worried about it.</p>
+        <p class="signature">Haily</p>
+      </div>
+      <div class="actions"><div>Reply</div><div>Reply all</div><div>Forward</div></div>
+    </div>
+
+    <!-- 12 -->
+    <div class="card">
+      <div class="msg-header">
+        <div class="avatar">N</div>
+        <div class="names">
+          <div class="fromto"><span class="name">Nico</span><span class="email">&lt;nico@tru.ca&gt;</span> to <span class="name">Haily</span><span class="email">&lt;haily@gmail.com&gt;</span></div>
+        </div>
+        <div class="timestamp">Oct 11, 2025 — 10:15 AM</div>
+      </div>
+      <div class="msg-body">
+        <p>Hey Haily,</p>
+        <p>Sorry, Haily, I just realized I messed up. When I typed out your address, autocorrect must’ve changed part of it, and I didn’t catch it. So yeah, it looks like it got sent to the wrong place.</p>
+        <p>I’m really sorry. I didn’t notice at the time because I was trying to get it shipped before everything got crazy with exams. There are only a few days left, and my head’s kind of all over the place right now. I was trying to send it to your address, but it changed “McKenzie” to “Mackenzie.”</p>
+        <p>I’ll call Canada Post as soon as I can and try to sort it out.</p>
+        <p class="signature">Nico</p>
+      </div>
+      <div class="actions"><div>Reply</div><div>Reply all</div><div>Forward</div></div>
+    </div>
+
+    <!-- 13 -->
+    <div class="card">
+      <div class="msg-header">
+        <div class="avatar">H</div>
+        <div class="names">
+          <div class="fromto"><span class="name">Haily</span><span class="email">&lt;haily@gmail.com&gt;</span> to <span class="name">Nico</span><span class="email">&lt;nico@tru.ca&gt;</span></div>
+        </div>
+        <div class="timestamp">Oct 11, 2025 — 11:02 AM</div>
+      </div>
+      <div class="msg-body">
+        <p>Hi Nico,</p>
+        <p>Are you kidding me? This was a $5,000 instrument. I waited months for it, only to have it delivered to the wrong address due to autocorrect? I know you are stressed with exams, but this is a pretty big mistake.</p>
+        <p>Can you please reach out to Canada Post immediately and let me know what they say? If the delivery was to the wrong house, it could still be recoverable, but the more time that passes, it will be more difficult.</p>
+        <p>I really would appreciate it if you would keep me updated about this.</p>
+        <p class="signature">Haily</p>
+      </div>
+      <div class="actions"><div>Reply</div><div>Reply all</div><div>Forward</div></div>
+    </div>
+
+    <!-- 14 -->
+    <div class="card">
+      <div class="msg-header">
+        <div class="avatar">N</div>
+        <div class="names">
+          <div class="fromto"><span class="name">Nico</span><span class="email">&lt;nico@tru.ca&gt;</span> to <span class="name">Haily</span><span class="email">&lt;haily@gmail.com&gt;</span></div>
+        </div>
+        <div class="timestamp">Oct 11, 2025 — 1:20 PM</div>
+      </div>
+      <div class="msg-body">
+        <p>Hey Haily,</p>
+        <p>Yeah, I know. I screwed up badly. I just got off the phone with Canada Post. They opened a service ticket to trace the package. Apparently, since it got delivered to the wrong address, they’re gonna contact the local depot and try to get it back from whoever signed for it.</p>
+        <p>They said it usually takes a 2-5 business days, but since it’s on the same street, it should be easier to recover. I also walked by the house earlier and saw someone was home, so if nothing happens soon, I’ll just go talk to them myself.</p>
+        <p>I am really sorry about this. I get that this is a big deal, and I’d be really pissed if it were me. I will keep you updated asap. Really sorry again.</p>
+        <p class="signature">Cheers,<br>Nico</p>
+      </div>
+      <div class="actions"><div>Reply</div><div>Reply all</div><div>Forward</div></div>
+    </div>
+
+    <!-- 15 -->
+    <div class="card">
+      <div class="msg-header">
+        <div class="avatar">H</div>
+        <div class="names">
+          <div class="fromto"><span class="name">Haily</span><span class="email">&lt;haily@gmail.com&gt;</span> to <span class="name">Nico</span><span class="email">&lt;nico@tru.ca&gt;</span></div>
+        </div>
+        <div class="timestamp">Oct 11, 2025 — 1:45 PM</div>
+      </div>
+      <div class="msg-body">
+        <p>Hi Nico,</p>
+        <p>Thank you for calling them and letting me know what’s going on. I am really thankful you are taking this seriously.</p>
+        <p>I really hope they can recover it quickly. If it’s on the same street, it’s probably doable. I’m honestly still pretty anxious about it. It’s not something that can just be replaced easily.</p>
+        <p>I would be really glad if you kept me updated the moment you hear anything from Canada Post or if you talk to the person at that address.</p>
+        <p class="signature">Haily</p>
+      </div>
+      <div class="actions"><div>Reply</div><div>Reply all</div><div>Forward</div></div>
+    </div>
+
+    <!-- 16 -->
+    <div class="card">
+      <div class="msg-header">
+        <div class="avatar">N</div>
+        <div class="names">
+          <div class="fromto"><span class="name">Nico</span><span class="email">&lt;nico@tru.ca&gt;</span> to <span class="name">Haily</span><span class="email">&lt;haily@gmail.com&gt;</span></div>
+        </div>
+        <div class="timestamp">Oct 13, 2025 — 9:10 AM</div>
+      </div>
+      <div class="msg-body">
+        <p>Hey Haily,</p>
+        <p>Yeah, I 100% get it. I just got an update from the depot. They confirmed the package was signed for at the wrong address, but they’ve contacted the person who received it. Apparently, they’re cooperative 🤞, so they’re arranging to have it picked up and sent to the right place.</p>
+        <p>If that takes too long, I’ll just talk to them and grab it myself lol. I walk past that house every day anyway.</p>
+        <p class="signature">Cheers,<br>Nico</p>
+      </div>
+      <div class="actions"><div>Reply</div><div>Reply all</div><div>Forward</div></div>
+    </div>
+
+    <!-- 17 -->
+    <div class="card">
+      <div class="msg-header">
+        <div class="avatar">H</div>
+        <div class="names">
+          <div class="fromto"><span class="name">Haily</span><span class="email">&lt;haily@gmail.com&gt;</span> to <span class="name">Nico</span><span class="email">&lt;nico@tru.ca&gt;</span></div>
+        </div>
+        <div class="timestamp">Oct 13, 2025 — 9:35 AM</div>
+      </div>
+      <div class="msg-body">
+        <p>Hi Nico,</p>
+        <p>That’s at least a little reassuring. Thank you for staying on top of this. I know it’s probably the last thing you want to deal with during exams, but it really means a lot.</p>
+        <p>I’ll wait to hear what happens next.</p>
+        <p class="signature">Haily</p>
+      </div>
+      <div class="actions"><div>Reply</div><div>Reply all</div><div>Forward</div></div>
+    </div>
+
+    <!-- 18 -->
+    <div class="card">
+      <div class="msg-header">
+        <div class="avatar">N</div>
+        <div class="names">
+          <div class="fromto"><span class="name">Nico</span><span class="email">&lt;nico@tru.ca&gt;</span> to <span class="name">Haily</span><span class="email">&lt;haily@gmail.com&gt;</span></div>
+        </div>
+        <div class="timestamp">Oct 14, 2025 — 10:05 AM</div>
+      </div>
+      <div class="msg-body">
+        <p>Hey Haily,</p>
+        <p>Good news! I got the package back. The people at the house were actually super chill about it. They said they were planning to return it anyway, but I figured it was better to just grab it myself.</p>
+        <p>I shipped it out again this morning (triple-checked the address this time lol). Here’s the new tracking number: <strong>BD-849203184</strong>. Canada Post said it should get to you in about a week, no more of Budget Shipping disaster lol.</p>
+        <p class="signature">Cheers,<br>Nico</p>
+      </div>
+      <div class="actions"><div>Reply</div><div>Reply all</div><div>Forward</div></div>
+    </div>
+
+    <!-- 19 -->
+    <div class="card">
+      <div class="msg-header">
+        <div class="avatar">H</div>
+        <div class="names">
+          <div class="fromto"><span class="name">Haily</span><span class="email">&lt;haily@gmail.com&gt;</span> to <span class="name">Nico</span><span class="email">&lt;nico@tru.ca&gt;</span></div>
+        </div>
+        <div class="timestamp">Oct 20, 2025 — 2:14 PM</div>
+      </div>
+      <div class="msg-body">
+        <p>Hi Nico,</p>
+        <p>That’s a huge relief. Thank you so much for going out of your way to fix this. I know this whole thing turned into way more of a headache than either of us expected.</p>
+        <p>I’ll keep an eye on the tracking and let you know once it arrives.</p>
+        <p class="signature">Haily</p>
+      </div>
+      <div class="actions"><div>Reply</div><div>Reply all</div><div>Forward</div></div>
+    </div>
+
+    <!-- 20 -->
+    <div class="card">
+      <div class="msg-header">
+        <div class="avatar">H</div>
+        <div class="names">
+          <div class="fromto"><span class="name">Haily</span><span class="email">&lt;haily@gmail.com&gt;</span> to <span class="name">Nico</span><span class="email">&lt;nico@tru.ca&gt;</span></div>
+        </div>
+        <div class="timestamp">Oct 27, 2025 — 9:01 AM</div>
+      </div>
+      <div class="msg-body">
+        <p>Hi Nico,</p>
+        <p>I wanted to let you know the package arrived safely today. The box is a bit damaged, but the bubble wrap kept the instrument completely fine. I’m just glad it’s finally here and undamaged.</p>
+        <p>Thanks for sorting everything out and taking care of it. I was definitely stressed, so thanks for being so patient. Good luck with your exams!</p>
+        <p class="signature">Haily</p>
+      </div>
+      <div class="actions"><div>Reply</div><div>Reply all</div><div>Forward</div></div>
+    </div>
+
+    <!-- 21 -->
+    <div class="card">
+      <div class="msg-header">
+        <div class="avatar">N</div>
+        <div class="names">
+          <div class="fromto"><span class="name">Nico</span><span class="email">&lt;nico@tru.ca&gt;</span> to <span class="name">Haily</span><span class="email">&lt;haily@gmail.com&gt;</span></div>
+        </div>
+        <div class="timestamp">Oct 27, 2025 — 9:18 AM</div>
+      </div>
+      <div class="msg-body">
+        <p>Hey,</p>
+        <p>Glad it made it back in one piece! I was lowkey nervous the whole week that Canada Post was gonna lose it again lol. Thanks for being patient with me, too. Hope the guitar’s worth all the chaos.</p>
+        <p class="signature">Cheers,<br>Nico</p>
+      </div>
+      <div class="actions"><div>Reply</div><div>Reply all</div><div>Forward</div></div>
+    </div>
+
+    <!-- Reflection (as a final "email" card) -->
+    <div class="card">
+      <div class="msg-header">
+        <div class="avatar">R</div>
+        <div class="names">
+          <div class="fromto"><span class="name">Reflection</span><span class="email">&lt;student-reflection&gt;</span></div>
+        </div>
+        <div class="timestamp">Submitted with project</div>
+      </div>
+      <div class="msg-body">
+        <p>This is how I created my epistolary narrative. First, I made a separate Google Doc to plan out how both of the characters would write and sound. I wanted to make them as different from each other as possible. For Nico, I created a 21-year-old male civil engineering student who is optimistic, loud, funny, and impulsive. He uses casual slang, jokes around a lot, and doesn’t always think things through. For Haily, I created a 24-year-old female illustrator and bookstore clerk who is calm, cautious, and smart, but tends to overthink and get really stressed when things go wrong. She writes more formally and has a dry sense of humour. I tried making these characters different from me. Nico was barely different from me, except I’m a bit pessimistic, I’m not the loudest in the room, but neither the quietest, and I also only use slang while talking, not while sending emails or texting. I’m a bit in the middle. I really struggled with Haily because I have no idea how women think, and the only thing I shared with Haily is that I get really stressed when things go wrong.</p>
+
+        <p>The story came from something my grade 8 teacher once told us. He had sold an electric guitar he made for $5,000, but then autocorrect changed the address and sent it to the wrong apartment! Luckily, the package went to a neighbour next door, and everything went fine. I took all that and used it for my plot. I tried to build tension around the error. As I wrote the emails, the story expanded from a misunderstanding to a story that had real stakes, emotions, and problem-solving between strangers. I mainly focused on the characters' personalities in their writing styles instead of long character descriptions. Lastly, I tried to make the emails so the conflict built up naturally, the characters showed some growth, and the ending felt like they worked through their problem.</p>
+      </div>
+      <div class="actions"><div>Done</div></div>
+    </div>
+
+    <p class="meta" style="text-align:center; margin:20px 0 48px;">This HTML mockup is for demo/submission preview. Replace image filenames (e.g., <code>box.jpg</code>, <code>label.jpg</code>) with your actual image files.</p>
+  </div>
+</body>
+</html>
